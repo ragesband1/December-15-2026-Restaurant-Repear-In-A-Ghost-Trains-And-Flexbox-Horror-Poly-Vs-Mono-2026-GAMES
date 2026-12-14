@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES</title>
+<style>
+  :root {
+    --neon-pink: #ff2e88;
+    --neon-cyan: #00f0ff;
+    --neon-green: #39ff14;
+    --neon-yellow: #fff200;
+    --bg: #05020d;
+    --panel: #0d0820;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(ellipse at top, #1a0633 0%, var(--bg) 70%);
+    color: #eaeaff;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    perspective: none;
+    transition: perspective 1s ease;
+  }
+  body.vr-on { perspective: 900px; }
+
+  /* Fog overlay */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,240,255,0.03) 0 2px, transparent 2px 4px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    padding: 36px 16px 16px;
+  }
+  h1 {
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--neon-pink);
+    text-shadow: 0 0 6px var(--neon-pink), 0 0 18px var(--neon-pink), 0 0 36px #ff0066;
+    animation: flicker 3s infinite;
+  }
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.4; }
+  }
+
+  .controls {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin: 14px 0 24px;
+  }
+  .ctrl-btn {
+    background: transparent;
+    border: 2px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 2s ease;
+  }
+  .ctrl-btn:hover {
+    background: var(--neon-cyan);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-cyan), 0 0 50px var(--neon-cyan);
+  }
+  .ctrl-btn.active {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+  }
+
+  .table-wrap {
+    max-width: 1000px;
+    margin: 0 auto 60px;
+    padding: 0 14px;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+  }
+  body.vr-on .table-wrap { transform: rotateX(8deg) rotateY(var(--ry, 0deg)); }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+    background: transparent;
+  }
+  thead th {
+    text-align: left;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 8px var(--neon-yellow);
+    padding: 8px 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+  }
+  tbody tr {
+    background: linear-gradient(90deg, rgba(255,46,136,0.08), rgba(0,240,255,0.08));
+    border: 1px solid rgba(0,240,255,0.25);
+    transition: transform 2s ease, box-shadow 2s ease;
+  }
+  tbody tr:hover {
+    transform: translateX(6px);
+    box-shadow: 0 0 18px rgba(0,240,255,0.35);
+  }
+  tbody td {
+    padding: 14px;
+    vertical-align: middle;
+  }
+  tbody td:first-child { border-radius: 14px 0 0 14px; width: 60px; text-align: center; color: var(--neon-yellow); font-weight: 800; }
+  tbody td:last-child { border-radius: 0 14px 14px 0; font-size: 0.8rem; color: #9aa0c8; word-break: break-all; }
+
+  /* Flexbox title button (neon hover, 2s ease) */
+  .game-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    background: rgba(13,8,32,0.8);
+    border: 2px solid var(--neon-pink);
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 2s ease;
+    box-shadow: 0 0 8px rgba(255,46,136,0.4);
+  }
+  .game-btn .arrow { color: var(--neon-cyan); transition: transform 2s ease; }
+  .game-btn:hover {
+    background: rgba(255,46,136,0.15);
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    text-shadow: 0 0 6px var(--neon-green), 0 0 16px var(--neon-green);
+    box-shadow: 0 0 14px var(--neon-green), 0 0 40px rgba(57,255,20,0.6), inset 0 0 14px rgba(57,255,20,0.3);
+    animation: neonPulse 2s ease-in-out infinite;
+  }
+  .game-btn:hover .arrow { transform: translateX(8px); }
+  @keyframes neonPulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.35); }
+  }
+
+  /* Portal modal */
+  .portal {
+    position: fixed; inset: 0;
+    display: none;
+    z-index: 100;
+    align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+  }
+  .portal.open { display: flex; }
+  .portal-panel {
+    width: min(1100px, 94vw);
+    height: min(780px, 88vh);
+    background: var(--panel);
+    border: 2px solid var(--neon-cyan);
+    border-radius: 16px;
+    box-shadow: 0 0 30px var(--neon-cyan), 0 0 80px rgba(0,240,255,0.4);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    animation: portalIn 2s ease both;
+  }
+  @keyframes portalIn {
+    from { transform: scale(0.2) rotateX(60deg); opacity: 0; }
+    to   { transform: scale(1) rotateX(0); opacity: 1; }
+  }
+  .portal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #ff2e88, #7a00ff);
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .portal-head .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .portal-head .actions { display: flex; gap: 8px; }
+  .portal-head button {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 2s ease;
+  }
+  .portal-head button:hover {
+    background: #fff; color: #000;
+    box-shadow: 0 0 14px #fff;
+  }
+  .portal iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #000;
+  }
+  .portal-hint {
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 6px;
+    color: #9aa0c8;
+    background: #07041a;
+  }
+
+  /* Fireworks canvas */
+  #fx {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  /* Toast for AI voice captions */
+  .caption {
+    position: fixed;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    background: rgba(13,8,32,0.92);
+    border: 2px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 12px 22px;
+    border-radius: 12px;
+    box-shadow: 0 0 18px var(--neon-green);
+    transition: transform 2s ease;
+    z-index: 150;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .caption.show { transform: translateX(-50%) translateY(0); }
+
+  footer {
+    text-align: center;
+    color: #6a6f99;
+    font-size: 0.8rem;
+    padding-bottom: 30px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Restaurant Repear In A Ghost Trains And Flexbox Horror Poly Vs Mono 2026 GAMES</h1>
+</header>
+
+<div class="controls">
+  <button class="ctrl-btn" id="musicBtn">🎵 Musika: OFF</button>
+  <button class="ctrl-btn" id="sfxBtn">🔊 SFX: ON</button>
+  <button class="ctrl-btn" id="voiceBtn">🗣️ Boses: ON</button>
+  <button class="ctrl-btn" id="vrBtn">🥽 VR Mode: OFF</button>
+</div>
+
+<div class="table-wrap" id="tableWrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Pamagat ng Laro</th>
+        <th>Link</th>
+      </tr>
+    </thead>
+    <tbody id="gameBody"></tbody>
+  </table>
+</div>
+
+<!-- Portal -->
+<div class="portal" id="portal">
+  <div class="portal-panel" id="portalPanel">
+    <div class="portal-head">
+      <span class="title" id="portalTitle">Loading...</span>
+      <div class="actions">
+        <button id="openNewTab">Bagong Tab ↗</button>
+        <button id="closePortal">✖ Isara</button>
+      </div>
+    </div>
+    <iframe id="portalFrame" src="about:blank" allow="autoplay; fullscreen; xr-spatial-tracking; gyroscope; accelerometer"></iframe>
+    <div class="portal-hint">Kung blangko ang laro, pindutin ang "Bagong Tab" (may ilang site na hindi pinapayagan i-embed).</div>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+<div class="caption" id="caption"></div>
+
+<footer>Kapag pinindot mo ang labas ng portal, magsasara ito na may fireworks 🎆</footer>
+
+<script>
+/* ========== DATA ========== */
+const GAMES = [
+  { title: "Ghost Train Games", url: "https://ragesband1.github.io/December-14-2026-Ghost-Train-Games/" },
+  { title: "Ghost Train Games 2 - 5 Seconds Each", url: "https://ragesband1.github.io/December-14-2026-Ghost-Train-Games-2-5-Seconds-Each/" },
+  { title: "Ghost Train Games Goodluck", url: "https://ragesband1.github.io/December-14-2026-Ghost-Train-Games-Goodluck-/" },
+  { title: "Ghost Train Games Success With Claude", url: "https://ragesband1.github.io/December-14-2026-Ghost-Train-Games-Success-With-Claude/" },
+  { title: "Ghost Train Cursed Station Vlogger 3D VR Horror", url: "https://ragesband1.github.io/December-14-2026-GHOST-TRAIN-CURSED-STATION-VLOGGER-3D-VR-HORROR/" },
+  { title: "Ghost Train Cursed Souls Viral Doom 3D VR Horror", url: "https://ragesband1.github.io/December-14-2026-GHOST-TRAIN-CURSED-SOULS-VIRAL-DOOM-3D-VR-HORROR-/" },
+  { title: "Poly vs Mono Flexbox Horror Puzzle", url: "https://ragesband1.github.io/December-14-2026-Poly-vs-Mono-Flexbox-Horror-Puzzle/" },
+  { title: "Haunted Hearts Word Puzzle", url: "https://haunted-hearts-word-puzzle.lovable.app/" }
+];
+
+/* ========== ELEMENTS ========== */
+const gameBody = document.getElementById("gameBody");
+const portal = document.getElementById("portal");
+const portalPanel = document.getElementById("portalPanel");
+const portalFrame = document.getElementById("portalFrame");
+const portalTitle = document.getElementById("portalTitle");
+const openNewTab = document.getElementById("openNewTab");
+const closeBtn = document.getElementById("closePortal");
+const caption = document.getElementById("caption");
+const tableWrap = document.getElementById("tableWrap");
+
+let currentUrl = "";
+let sfxOn = true, voiceOn = true, musicOn = false, vrOn = false;
+
+/* ========== BUILD TABLE ========== */
+GAMES.forEach((g, i) => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td>${i + 1}</td>
+    <td>
+      <button class="game-btn" data-i="${i}">
+        <span>${g.title}</span>
+        <span class="arrow">▶</span>
+      </button>
+    </td>
+    <td>${g.url}</td>`;
+  gameBody.appendChild(tr);
+});
+
+/* ========== AUDIO (WebAudio, no files needed) ========== */
+let actx = null;
+function ctx() {
+  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === "suspended") actx.resume();
+  return actx;
+}
+function tone(freq, dur = 0.2, type = "sine", vol = 0.2, slideTo = null) {
+  if (!sfxOn) return;
+  const c = ctx();
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, c.currentTime);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, c.currentTime + dur);
+  g.gain.setValueAtTime(vol, c.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+  o.connect(g).connect(c.destination);
+  o.start();
+  o.stop(c.currentTime + dur);
+}
+function sfxOpen() {
+  tone(300, 0.5, "sawtooth", 0.15, 1200);
+  setTimeout(() => tone(900, 0.3, "triangle", 0.15), 300);
+}
+function sfxPop() {
+  tone(600, 0.1, "square", 0.2, 150);
+  setTimeout(() => noiseBurst(0.25), 60);
+}
+function sfxClick() { tone(1200, 0.06, "square", 0.1, 800); }
+function noiseBurst(dur = 0.3) {
+  if (!sfxOn) return;
+  const c = ctx();
+  const buf = c.createBuffer(1, c.sampleRate * dur, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  const g = c.createGain();
+  g.gain.value = 0.25;
+  src.connect(g).connect(c.destination);
+  src.start();
+}
+
+/* Ambient horror music (drone + eerie melody) */
+let musicNodes = [];
+let musicTimer = null;
+function startMusic() {
+  const c = ctx();
+  const master = c.createGain();
+  master.gain.value = 0.08;
+  master.connect(c.destination);
+  [55, 55.5, 82.4].forEach(f => {
+    const o = c.createOscillator();
+    o.type = "sawtooth";
+    o.frequency.value = f;
+    const lp = c.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 400;
+    o.connect(lp).connect(master);
+    o.start();
+    musicNodes.push(o);
+  });
+  const notes = [220, 233, 196, 174, 220, 262, 233, 196];
+  let idx = 0;
+  musicTimer = setInterval(() => {
+    if (!musicOn) return;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = "triangle";
+    o.frequency.value = notes[idx % notes.length];
+    g.gain.setValueAtTime(0.0001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.15, c.currentTime + 0.1);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.4);
+    o.connect(g).connect(master);
+    o.start();
+    o.stop(c.currentTime + 1.5);
+    idx++;
+  }, 1500);
+  musicNodes.push(master);
+}
+function stopMusic() {
+  musicNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} });
+  musicNodes = [];
+  clearInterval(musicTimer);
+}
+
+/* ========== AI VOICE ========== */
+function speak(text) {
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+  const pick = voices.find(v => v.lang === "fil-PH") ||
+               voices.find(v => v.lang.startsWith("en") && /female|zira|samantha|aria/i.test(v.name)) ||
+               voices.find(v => v.lang.startsWith("en"));
+  if (pick) u.voice = pick;
+  u.pitch = 0.6;
+  u.rate = 0.95;
+  speechSynthesis.speak(u);
+  showCaption(text);
+}
+function showCaption(t) {
+  caption.textContent = "🎙️ " + t;
+  caption.classList.add("show");
+  clearTimeout(showCaption.t);
+  showCaption.t = setTimeout(() => caption.classList.remove("show"), 4000);
+}
+
+/* ========== FIREWORKS ========== */
+const fx = document.getElementById("fx");
+const fctx = fx.getContext("2d");
+function resizeFx() { fx.width = innerWidth; fx.height = innerHeight; }
+resizeFx();
+addEventListener("resize", resizeFx);
+
+let particles = [];
+function burst(x, y) {
+  const colors = ["#ff2e88", "#00f0ff", "#39ff14", "#fff200", "#ff7a00", "#b266ff"];
+  for (let i = 0; i < 120; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = Math.random() * 6 + 2;
+    particles.push({
+      x, y,
+      vx: Math.cos(a) * s,
+      vy: Math.sin(a) * s,
+      life: 1,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+function fireworksShow(duration = 1800) {
+  const start = performance.now();
+  const launches = setInterval(() => {
+    burst(Math.random() * fx.width, Math.random() * fx.height * 0.6 + 40);
+    tone(400 + Math.random() * 600, 0.4, "triangle", 0.1, 1200);
+  }, 260);
+  setTimeout(() => clearInterval(launches), duration);
+}
+(function animateFx() {
+  fctx.clearRect(0, 0, fx.width, fx.height);
+  particles = particles.filter(p => p.life > 0);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.08;
+    p.vx *= 0.99;
+    p.life -= 0.015;
+    fctx.globalAlpha = Math.max(p.life, 0);
+    fctx.fillStyle = p.color;
+    fctx.shadowBlur = 12;
+    fctx.shadowColor = p.color;
+    fctx.beginPath();
+    fctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+    fctx.fill();
+  });
+  fctx.globalAlpha = 1;
+  requestAnimationFrame(animateFx);
+})();
+
+/* ========== PORTAL OPEN / CLOSE ========== */
+function openPortal(game) {
+  currentUrl = game.url;
+  portalTitle.textContent = game.title;
+  portalFrame.src = game.url;
+  portal.classList.add("open");
+  sfxOpen();
+  speak("Binubuksan na ang " + game.title + ". Maghanda ka, may multo!");
+}
+
+function closePortal() {
+  // Dialog disappears instantly, fireworks take over
+  const rect = portalPanel.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  portal.classList.remove("open");
+  portalFrame.src = "about:blank";
+  burst(cx, cy);
+  fireworksShow(1800);
+  sfxPop();
+  speak("Salamat sa paglaro! Balik ka ulit kung kaya mo pa.");
+}
+
+gameBody.addEventListener("click", e => {
+  const btn = e.target.closest(".game-btn");
+  if (!btn) return;
+  ctx();
+  sfxClick();
+  openPortal(GAMES[+btn.dataset.i]);
+});
+
+// Click on the dark backdrop closes; clicks inside the panel do not
+portal.addEventListener("click", e => {
+  if (e.target === portal) closePortal();
+});
+closeBtn.addEventListener("click", closePortal);
+openNewTab.addEventListener("click", () => window.open(currentUrl, "_blank"));
+
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && portal.classList.contains("open")) closePortal();
+});
+
+/* ========== CONTROLS ========== */
+const musicBtn = document.getElementById("musicBtn");
+musicBtn.addEventListener("click", () => {
+  ctx();
+  musicOn = !musicOn;
+  if (musicOn) { startMusic(); }
+  else { stopMusic(); }
+  musicBtn.textContent = "🎵 Musika: " + (musicOn ? "ON" : "OFF");
+  musicBtn.classList.toggle("active", musicOn);
+});
+
+const sfxBtn = document.getElementById("sfxBtn");
+sfxBtn.addEventListener("click", () => {
+  sfxOn = !sfxOn;
+  sfxBtn.textContent = "🔊 SFX: " + (sfxOn ? "ON" : "OFF");
+  sfxBtn.classList.toggle("active", sfxOn);
+});
+
+const voiceBtn = document.getElementById("voiceBtn");
+voiceBtn.addEventListener("click", () => {
+  voiceOn = !voiceOn;
+  if (!voiceOn) speechSynthesis.cancel();
+  voiceBtn.textContent = "🗣️ Boses: " + (voiceOn ? "ON" : "OFF");
+  voiceBtn.classList.toggle("active", voiceOn);
+});
+
+const vrBtn = document.getElementById("vrBtn");
+vrBtn.addEventListener("click", () => {
+  vrOn = !vrOn;
+  document.body.classList.toggle("vr-on", vrOn);
+  vrBtn.textContent = "🥽 VR Mode: " + (vrOn ? "ON" : "OFF");
+  vrBtn.classList.toggle("active", vrOn);
+  if (vrOn) speak("Welcome sa VR mode. Huwag kang lilingon.");
+});
+
+// VR head-tracking tilt using the mouse
+document.addEventListener("mousemove", e => {
+  if (!vrOn) return;
+  const ry = ((e.clientX / innerWidth) - 0.5) * 16;
+  tableWrap.style.setProperty("--ry", ry + "deg");
+});
+
+/* Random ghost whispers while idle */
+setInterval(() => {
+  if (!voiceOn || portal.classList.contains("open")) return;
+  if (Math.random() < 0.35) {
+    speak(["May nakatingin sa'yo...", "Narinig mo ba 'yon?", "Ang tren ay paparating..."][Math.floor(Math.random() * 3)]);
+  }
+}, 25000);
+
+// Pre-load voices (some browsers load them lazily)
+speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+</script>
+</body>
+</html>
